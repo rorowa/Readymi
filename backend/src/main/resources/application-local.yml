@@ -1,0 +1,17 @@
+spring:
+  # H2를 메모리에서 실행한다. Oracle 호환 모드에서 공통 스키마와 샘플 SQL을 사용한다.
+  datasource:
+    url: jdbc:h2:mem:readymi;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  # Spring Boot가 시작할 때 테이블을 만든 다음 샘플 주문을 적재한다.
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+
+# 매퍼 로그에서 실행할 SQL, 바인딩 값, 조회 건수를 볼 수 있다.
+logging:
+  level:
+    io.readymi.order.OrderMapper: DEBUG

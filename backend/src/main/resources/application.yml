@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: readymi-orders
+  profiles:
+    # 실행할 프로필을 지정하지 않으면 application-local.yml 설정을 적용한다.
+    default: local
+
+# JAR의 클래스 경로에서 매퍼 XML을 불러오고 SQL 로그를 SLF4J로 전달한다.
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl

@@ -1,0 +1,176 @@
+/* 페이지의 기본 글꼴, 글자색, 배경색을 설정한다. */
+:root {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color: #222720;
+  background: #f4f5ef;
+  font-synthesis: none;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #276448; outline-offset: 3px; }
+
+.app-header {
+  background: #202b23;
+  color: #f5f8ef;
+}
+
+.header-inner {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 28px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  font-family: system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.07em;
+}
+
+.brand span { color: #b7db9b; }
+.workspace-label { color: #d0dacd; font-size: 13px; }
+
+main {
+  max-width: 1160px;
+  margin: auto;
+  padding: 54px 28px 70px;
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: clamp(31px, 5vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -0.06em;
+}
+
+.order-card {
+  border: 1px solid #dce0d6;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.filter-bar {
+  padding: 24px 26px;
+  border-bottom: 1px solid #e6e8e0;
+}
+
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { margin-bottom: 12px; padding: 0; font-size: 14px; font-weight: 700; }
+.filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-options label { position: relative; cursor: pointer; }
+
+/* 라디오 입력을 시각적으로 숨기고, 키보드로 선택할 때 보이는 라벨에 초점 표시를 그린다. */
+.filter-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.filter-options span {
+  display: block;
+  border: 1px solid #dce0d6;
+  border-radius: 50px;
+  padding: 8px 15px;
+  font-size: 14px;
+}
+
+.filter-options label:hover span { background: #f3f5ef; }
+.filter-options input:checked + span { background: #253a2d; color: white; border-color: #253a2d; }
+.filter-options input:focus-visible + span { outline: 2px solid #276448; outline-offset: 3px; }
+
+.result-count { margin: 0; padding: 19px 26px; font-size: 13px; color: #555f53; }
+/* 화면이 좁으면 표 영역 안에서만 가로로 스크롤한다. */
+.table-scroll { overflow-x: auto; border-radius: 0 0 18px 18px; }
+.table-scroll:focus-visible { outline-offset: -3px; }
+table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; }
+th, td { padding: 16px 14px; white-space: nowrap; font-size: 14px; }
+th:first-child, td:first-child { padding-left: 26px; }
+th:last-child, td:last-child { padding-right: 26px; }
+th { background: #f0f2eb; font-size: 13px; font-weight: 700; color: #3f483c; }
+tbody tr + tr { border-top: 1px solid #edf0e9; }
+tbody tr:hover { background: #f8faf5; }
+.product { font-weight: 700; }
+.order-date { color: #4e594c; }
+.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+
+.order-link {
+  background: transparent;
+  border: 0;
+  color: #245c43;
+  font-weight: 750;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.status {
+  display: inline-flex;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* 상태마다 배경색과 글자색을 지정한다. 상태 이름은 React가 텍스트로 표시한다. */
+.status-pending { background: #fbefcf; color: #744d0b; }
+.status-done { background: #e4f2e1; color: #275932; }
+.status-cancelled { background: #f4e7e6; color: #804341; }
+
+.request-state { margin: 0; padding: 28px 26px; color: #4e594c; }
+.request-state p { margin: 0 0 14px; }
+
+.secondary {
+  background: #fff;
+  border: 1px solid #cfd7cb;
+  border-radius: 7px;
+  color: #253a2d;
+  padding: 7px 13px;
+  white-space: nowrap;
+}
+
+.secondary:hover { background: #f0f4ec; }
+
+/* 주문 상세 대화상자와 그 뒤에 보이는 배경을 지정한다. */
+dialog {
+  width: min(440px, calc(100% - 32px));
+  border: 1px solid #dce0d6;
+  border-radius: 16px;
+  padding: 24px;
+  color: inherit;
+  box-shadow: 0 18px 60px #1b2a2040;
+}
+
+dialog::backdrop { background: #19261da8; }
+dialog .request-state { padding: 18px 0 0; }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+h2 { margin: 0; font-size: 20px; letter-spacing: -0.03em; }
+
+.order-detail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 18px;
+  align-items: baseline;
+  margin: 20px 0 0;
+  padding-top: 17px;
+  border-top: 1px solid #e6e8e0;
+}
+
+.order-detail dt { color: #555f53; font-size: 14px; }
+.order-detail dd { margin: 0; overflow-wrap: anywhere; }
+
+/* 작은 화면에서는 제목과 카드 주변 여백을 줄인다. */
+@media (max-width: 560px) {
+  .header-inner { padding-inline: 16px; min-height: 58px; }
+  main { padding: 34px 16px 44px; }
+  .filter-bar, .result-count, .request-state { padding-inline: 16px; }
+  th:first-child, td:first-child { padding-left: 16px; }
+}

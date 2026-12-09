@@ -1,0 +1,10 @@
+spring:
+  # Compose가 API 컨테이너에 전달한 환경 변수로 Oracle에 연결한다.
+  datasource:
+    url: ${ORACLE_DB_URL}
+    username: ${ORACLE_DB_USER}
+    password: ${ORACLE_DB_PASSWORD}
+  # Oracle 스키마와 샘플 데이터는 DB 컨테이너의 초기화 스크립트가 준비한다.
+  sql:
+    init:
+      mode: never

@@ -1,2 +1,9 @@
 #ingore 
 학습 진행 현황.md
+
+# 다시 만들 수 있는 빌드 산출물과 설치한 패키지는 Git 추적에서 제외한다.
+/backend/target/
+/frontend/node_modules/
+/frontend/dist/
+# 로컬 환경 변수 파일을 Git에 올리지 않도록 제외한다.
+/.env

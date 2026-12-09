@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace와 각 select의 id로 Java 매퍼 인터페이스와 조회 메서드를 찾는다. -->
+<mapper namespace="io.readymi.order.OrderMapper">
+    <!-- SELECT가 반환한 열을 순서와 타입에 맞춰 OrderDto 생성자에 전달한다. -->
+    <resultMap id="order" type="io.readymi.order.OrderDto">
+        <constructor>
+            <idArg column="order_id" javaType="_long"/>
+            <arg column="customer_name" javaType="string"/>
+            <arg column="product_name" javaType="string"/>
+            <arg column="quantity" javaType="_int"/>
+            <arg column="total_amount" javaType="_long"/>
+            <arg column="status" javaType="io.readymi.order.OrderStatus"/>
+            <arg column="ordered_at" javaType="java.time.LocalDateTime"/>
+        </constructor>
+    </resultMap>
+
+    <!-- 목록과 상세가 같은 DTO를 사용하므로 반환할 열 목록도 공유한다. -->
+    <sql id="columns">
+        order_id, customer_name, product_name, quantity, total_amount, status, ordered_at
+    </sql>
+
+    <!-- 전체 목록을 조회한다. status가 있을 때만 WHERE가 추가되고 값은 바인딩 파라미터로 전달된다. -->
+    <select id="selectOrders" resultMap="order">
+        SELECT <include refid="columns"/>
+        FROM orders
+        <where>
+            <if test="status != null">
+                status = #{status}
+            </if>
+        </where>
+        <!-- 최근 주문부터 보여 준다. 주문 일시가 같으면 주문 번호로 순서를 정한다. -->
+        ORDER BY ordered_at DESC, order_id DESC
+    </select>
+
+    <!-- 기본 키인 order_id로 주문 한 건을 조회한다. -->
+    <select id="selectOrder" resultMap="order">
+        SELECT <include refid="columns"/>
+        FROM orders
+        WHERE order_id = #{id}
+    </select>
+</mapper>
